@@ -218,3 +218,49 @@ def test_compile_sha256_cache_etag_and_delete_workspace(tmp_path: Path) -> None:
         assert del_data["deletedWorkspaces"] == 1
         assert del_data["deletedPdfFiles"] == 1
         assert not cached_pdf.exists()
+
+
+def test_prune_pdf_cache_evicts_lru_entries(tmp_path: Path) -> None:
+    from backend.app.db import PdfCacheEntry
+
+    db_path = tmp_path / "prune.db"
+    cache_dir = tmp_path / "pdf_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    repo = SqliteWorkspaceRepository(
+        f"sqlite:///{db_path}", pdf_cache_dir=str(cache_dir)
+    )
+    repo.init_schema()
+
+    entries = [
+        ("a" * 64, "2026-01-01T00:00:00+00:00", "2026-01-01T00:00:00+00:00", 100),
+        ("b" * 64, "2026-01-02T00:00:00+00:00", "2026-01-02T00:00:00+00:00", 100),
+        ("c" * 64, "2026-01-03T00:00:00+00:00", "2026-01-03T00:00:00+00:00", 100),
+    ]
+    for sha, created_at, accessed_at, size in entries:
+        pdf_path = cache_dir / f"{sha}.pdf"
+        pdf_path.write_bytes(b"x" * size)
+        repo.put_pdf_cache(
+            PdfCacheEntry(
+                sha256=sha,
+                file_path=str(pdf_path),
+                page_count=1,
+                spill_snippet=None,
+                byte_size=size,
+                created_at=created_at,
+                last_accessed_at=accessed_at,
+            ),
+            workspace_token="tok_prune_test_12345",
+        )
+
+    # Touch the oldest entry so "b" becomes the least-recently accessed
+    repo.touch_pdf_cache("a" * 64, workspace_token="tok_prune_test_12345")
+
+    deleted = repo.prune_pdf_cache(200)
+    assert deleted == 1
+    assert repo.get_pdf_cache("a" * 64) is not None
+    assert repo.get_pdf_cache("b" * 64) is None
+    assert repo.get_pdf_cache("c" * 64) is not None
+    assert (cache_dir / f"{'a' * 64}.pdf").is_file()
+    assert not (cache_dir / f"{'b' * 64}.pdf").exists()
+    assert (cache_dir / f"{'c' * 64}.pdf").is_file()
+    repo.close()

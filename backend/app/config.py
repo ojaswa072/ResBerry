@@ -158,6 +158,9 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:5173,http://localhost:8080"
     max_upload_bytes: int = Field(default=2_097_152, ge=16_384, le=10_485_760)
     pdf_cache_dir: str = "/tmp/resume_pdf_cache"
+    pdf_cache_max_bytes: int = Field(
+        default=350_000_000, ge=1_048_576, le=5_000_000_000
+    )
 
     ai_provider: str = ""
     ai_api_key: str = ""

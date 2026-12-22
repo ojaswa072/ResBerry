@@ -233,6 +233,7 @@ class CompilerClient:
             ),
             workspace_token=workspace_token,
         )
+        self._repo.prune_pdf_cache(self._settings.pdf_cache_max_bytes)
 
         return CompileArtifact(
             sha256=sha256,

@@ -98,6 +98,8 @@ class WorkspaceRepository(Protocol):
 
     def delete_workspace_data(self, token: str) -> DeleteWorkspaceResult: ...
 
+    def prune_pdf_cache(self, max_bytes: int) -> int: ...
+
 
 def _parse_sqlite_path(database_url: str) -> str:
     if database_url == "sqlite:///:memory:":
@@ -533,6 +535,61 @@ class SqliteWorkspaceRepository:
             deleted_pdf_cache_rows=deleted_pdf_rows,
             deleted_pdf_files=deleted_files,
         )
+
+    def prune_pdf_cache(self, max_bytes: int) -> int:
+        if max_bytes <= 0:
+            return 0
+
+        files_to_delete: list[str] = []
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE;")
+            try:
+                total_row = self._conn.execute(
+                    "SELECT COALESCE(SUM(byte_size), 0) AS total FROM pdf_cache"
+                ).fetchone()
+                total_bytes = int(total_row["total"]) if total_row else 0
+                if total_bytes <= max_bytes:
+                    self._conn.execute("COMMIT;")
+                    return 0
+
+                rows = self._conn.execute(
+                    """
+                    SELECT sha256, file_path, byte_size
+                    FROM pdf_cache
+                    ORDER BY last_accessed_at ASC, created_at ASC
+                    """
+                ).fetchall()
+                for row in rows:
+                    if total_bytes <= max_bytes:
+                        break
+                    sha = row["sha256"]
+                    files_to_delete.append(row["file_path"])
+                    self._conn.execute(
+                        "DELETE FROM workspace_pdf_refs WHERE sha256 = ?",
+                        (sha,),
+                    )
+                    self._conn.execute(
+                        "DELETE FROM pdf_cache WHERE sha256 = ?",
+                        (sha,),
+                    )
+                    total_bytes -= int(row["byte_size"])
+
+                self._conn.execute("COMMIT;")
+            except Exception:
+                self._conn.execute("ROLLBACK;")
+                raise
+
+        deleted_files = 0
+        for file_path in files_to_delete:
+            path = Path(file_path).resolve()
+            if self._pdf_cache_dir is not None and not path.is_relative_to(
+                self._pdf_cache_dir
+            ):
+                continue
+            if path.is_file():
+                path.unlink(missing_ok=True)
+                deleted_files += 1
+        return deleted_files
 
 
 def create_repository(settings: Settings) -> WorkspaceRepository:

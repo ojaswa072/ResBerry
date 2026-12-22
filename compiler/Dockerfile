@@ -98,4 +98,4 @@ RUN chown 10001:10001 /app/worker.py && chmod 0444 /app/worker.py
 USER 10001:10001
 EXPOSE 8001
 
-CMD ["uvicorn", "worker:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["sh", "-c", "exec uvicorn worker:app --host 0.0.0.0 --port ${PORT:-8001}"]
