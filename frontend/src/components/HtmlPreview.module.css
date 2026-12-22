@@ -1,0 +1,93 @@
+.wrapper {
+  overflow-x: auto;
+  padding: var(--space-3);
+  background: var(--surface-muted);
+  border: var(--border-ink);
+}
+
+/* Inner simulated LaTeX paper sheet intentionally stays white and reflects user theme */
+.page {
+  background: #ffffff;
+  margin: 0 auto;
+  border: 2px solid #000000;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+.headerCentered {
+  text-align: center;
+}
+
+.headerLeft {
+  text-align: left;
+}
+
+.name {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.headline {
+  margin: 0.2em 0 0;
+}
+
+.contactLine {
+  margin: 0.3em 0 0;
+  font-size: 0.88em;
+}
+
+.sectionHeading {
+  margin: var(--section-gap, 9pt) 0 4pt;
+  padding-bottom: 2pt;
+  border-bottom: 0.6pt solid currentColor;
+  font-size: 1.02em;
+  font-weight: 700;
+}
+
+.sectionHeadingUppercase {
+  text-transform: uppercase;
+}
+
+.entryBlock {
+  margin-bottom: 5pt;
+}
+
+.entryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+  flex-wrap: wrap;
+}
+
+.entryMeta {
+  font-style: italic;
+}
+
+.bulletList {
+  margin: 2pt 0 0;
+  padding-left: 1.25em;
+}
+
+.bulletItem {
+  margin-bottom: 1.5pt;
+}
+
+.skillLine {
+  margin: 0 0 2pt;
+}
+
+.summaryPara {
+  margin: 0;
+}
+
+.linkPlain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.linkUnderlined {
+  color: inherit;
+  text-decoration: underline;
+}

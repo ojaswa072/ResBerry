@@ -1,0 +1,51 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Heros}
+\fi
+\usepackage[top=0.55in,bottom=0.55in,left=0.60in,right=0.60in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{parskip}
+\usepackage[colorlinks=false,pdfborder={0 0 0.6}]{hyperref}
+\definecolor{TextColor}{HTML}{111827}
+\definecolor{HeadingColor}{HTML}{1E3A5F}
+\hypersetup{
+  pdftitle={Cache Warmup - Resume},
+  pdfauthor={Cache Warmup}
+}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\titleformat{\section}
+  {\normalsize\bfseries\color{HeadingColor}}
+  {}
+  {0em}
+  {\MakeUppercase}
+  [\vspace{1.5pt}{\color{HeadingColor}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9.0pt}{4pt}
+\begin{document}
+\fontsize{10.50pt}{12.08pt}\selectfont
+\color{TextColor}
+{\centering
+  {\LARGE\bfseries\color{HeadingColor} Cache Warmup\par}
+  {\small a@example.com ~|~ \href{https://example.com}{Link} ~\textbullet{}~ \textemdash{}\par}
+}
+\needspace{3\baselineskip}
+\section*{Experience}
+\noindent\textbf{Warmup \textbackslash{} \textasciitilde{} \textasciicircum{}} \hfill 2024 -- Present\par
+\noindent\textit{Subtitle}\par
+\begin{itemize}[leftmargin=1.2em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt]
+  \item Hello \textbf{World} \textit{Test} \textbf{\href{https://example.com/a_b?x=1&y=2}{efficiency workflow}}
+\end{itemize}
+\end{document}

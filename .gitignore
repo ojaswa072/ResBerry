@@ -1,0 +1,33 @@
+# Environment secrets (never commit .env)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Python caches & tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases & caches
+*.db
+*.db-wal
+*.db-shm
+pdf_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local extraction artifacts (keep local, do not push)
+unpack.py
+LaTeX Resume Builder Architecture

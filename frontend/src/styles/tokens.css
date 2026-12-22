@@ -1,0 +1,156 @@
+/* Editorial civic-grid design tokens — crisp 2px ink grid, 0px corners, flat fills, WCAG AA/AAA */
+:root {
+  color-scheme: light;
+
+  /* Core Civic-Grid Palette */
+  --bg-canvas: #FFFFFF;
+  --ink: #000000;
+  --accent-cyan: #00B5EE;    /* 9.1:1 with #000000 */
+  --accent-blush: #EBC0C1;   /* 12.5:1 with #000000 */
+  --accent-yellow: #FFD400;  /* 14.3:1 with #000000 */
+  --accent-blue: #0070C9;    /* 5.2:1 with #FFFFFF */
+  --accent-green: #4CD964;   /* 10.7:1 with #000000 */
+  --accent-coral: #FF5A36;   /* 6.7:1 with #000000 */
+  --surface-muted: #D8DCE0;  /* 15.2:1 with #000000 */
+  --on-accent-dark: #000000;
+  --on-accent-light: #FFFFFF;
+
+  /* Structural Borders & Zero-Radius Geometry */
+  --border-width: 2px;
+  --border-ink: 2px solid #000000;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* Semantic Aliases */
+  --bg-surface: var(--bg-canvas);
+  --bg-subtle: #F2F4F6;
+  --bg-input: var(--bg-canvas);
+  --text-primary: var(--ink);
+  --text-secondary: #1A1D21;
+  --text-muted: #3F464E;     /* 9.6:1 on #FFFFFF */
+
+  --accent-bg: var(--accent-cyan);
+  --accent-bg-hover: var(--ink);
+  --accent-fg: #000000;
+  --accent-fg-hover: #FFFFFF;
+  --accent-text: #00579E;    /* 7.3:1 on #FFFFFF */
+
+  --danger-bg: var(--accent-coral);
+  --danger-fg: #000000;
+  --danger-text: #9E1F00;    /* 7.1:1 on #FFFFFF */
+
+  --success-bg: var(--accent-green);
+  --success-text: #000000;
+  --warning-bg: var(--accent-yellow);
+  --warning-text: #000000;
+
+  --focus-ring: #0070C9;
+
+  /* Flat System (zero soft shadows) */
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  /* Geometric Grotesque Stack (offline-safe, zero external CDN requests) */
+  --font-sans: "Plus Jakarta Sans", "Space Grotesk", "Inter", "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-display: clamp(2.15rem, 4.4vw, 3.85rem);
+
+  /* Letter Spacing */
+  --track-tight: -0.03em;
+  --track-caps: 0.08em;
+
+  /* 4px Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Accessible Target Minimums */
+  --target-min: 24px;
+  --target-primary: 44px;
+
+  /* Layout Container */
+  --container-max: 1680px;
+
+  /* Motion Timing Reference */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-canvas: #0D0F12;
+    --ink: #F5F7F9;
+    --border-ink: 2px solid #F5F7F9;
+    --border-subtle: #F5F7F9;
+    --border-strong: #F5F7F9;
+
+    --bg-surface: #14181D;
+    --bg-subtle: #1C2128;
+    --bg-input: #0D0F12;
+    --text-primary: #F5F7F9;
+    --text-secondary: #E2E6EB;
+    --text-muted: #B6BEC8;   /* 9.6:1 on #14181D */
+
+    --accent-bg: #00B5EE;
+    --accent-bg-hover: #FFD400;
+    --accent-fg: #000000;
+    --accent-fg-hover: #000000;
+    --accent-text: #5ED5FF;
+
+    --danger-bg: #FF5A36;
+    --danger-fg: #000000;
+    --danger-text: #FF8C73;  /* 7.5:1 on #14181D */
+
+    --focus-ring: #FFD400;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0D0F12;
+  --ink: #F5F7F9;
+  --border-ink: 2px solid #F5F7F9;
+  --border-subtle: #F5F7F9;
+  --border-strong: #F5F7F9;
+
+  --bg-surface: #14181D;
+  --bg-subtle: #1C2128;
+  --bg-input: #0D0F12;
+  --text-primary: #F5F7F9;
+  --text-secondary: #E2E6EB;
+  --text-muted: #B6BEC8;
+
+  --accent-bg: #00B5EE;
+  --accent-bg-hover: #FFD400;
+  --accent-fg: #000000;
+  --accent-fg-hover: #000000;
+  --accent-text: #5ED5FF;
+
+  --danger-bg: #FF5A36;
+  --danger-fg: #000000;
+  --danger-text: #FF8C73;
+
+  --focus-ring: #FFD400;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

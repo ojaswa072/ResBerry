@@ -1,0 +1,235 @@
+.panel {
+  background: var(--bg-canvas);
+  border: var(--border-ink);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--target-primary);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-ink);
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.btnPrimary {
+  min-height: var(--target-primary);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid #000000;
+  background: var(--accent-cyan);
+  color: #000000;
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  transition: background-color 140ms var(--ease-press), color 140ms var(--ease-press);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn {
+  min-height: var(--target-primary);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-ink);
+  background: var(--bg-canvas);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 140ms var(--ease-press), color 140ms var(--ease-press);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-yellow);
+  color: #000000;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fileLabel {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.fileLabel:focus-within {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btnDanger {
+  min-height: var(--target-primary);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid #000000;
+  background: var(--accent-coral);
+  color: #000000;
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  transition: background-color 140ms var(--ease-press), color 140ms var(--ease-press);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.checkLabel {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #000000;
+}
+
+.alert {
+  padding: var(--space-3);
+  border: var(--border-ink);
+  background: var(--bg-subtle);
+  font-size: var(--text-sm);
+}
+
+.alertError {
+  background: var(--accent-coral);
+  color: #000000;
+  border-color: #000000;
+}
+
+.diffCard {
+  border: var(--border-ink);
+  padding: var(--space-3);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.diffCode {
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--bg-input);
+  border: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  border: var(--border-ink);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.listItem {
+  border: var(--border-ink);
+  padding: var(--space-3);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}

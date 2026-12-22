@@ -1,0 +1,120 @@
+\#{ Classic Serif Resume Template — academic/research serif hierarchy, single-column ATS-safe }
+\documentclass[10pt,\VAR{paperOption}]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{\VAR{font.pdflatexPackage}}
+  \BLOCK{if font.isSans}
+  \renewcommand{\familydefault}{\sfdefault}
+  \BLOCK{endif}
+\else
+  \usepackage{fontspec}
+  \setmainfont{\VAR{font.fontspecName}}[Ligatures={TeX,NoCommon}]
+\fi
+
+\usepackage[top=\VAR{theme.marginTopIn}in,bottom=\VAR{theme.marginBottomIn}in,left=\VAR{theme.marginLeftIn}in,right=\VAR{theme.marginRightIn}in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{parskip}
+\BLOCK{if theme.showLinksUnderline}
+\usepackage[colorlinks=false,pdfborder={0 0 0.6}]{hyperref}
+\BLOCK{else}
+\usepackage[hidelinks]{hyperref}
+\BLOCK{endif}
+
+\definecolor{TextColor}{HTML}{\VAR{theme.textColorHex}}
+\definecolor{HeadingColor}{HTML}{\VAR{theme.headingColorHex}}
+
+\hypersetup{
+  pdftitle={\VAR{profile.fullName} - Curriculum Vitae},
+  pdfauthor={\VAR{profile.fullName}}
+}
+
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{HeadingColor}}
+  {}
+  {0em}
+  {}
+  [\vspace{1.5pt}{\color{HeadingColor}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{\VAR{theme.sectionGapPt}pt}{4.5pt}
+
+\begin{document}
+\fontsize{\VAR{theme.fontSizePt}pt}{\VAR{theme.baselineSkipPt}pt}\selectfont
+\color{TextColor}
+
+{\centering
+  {\Huge\bfseries\color{HeadingColor} \VAR{profile.fullName}\par}
+  \BLOCK{if profile.headline}
+  \vspace{2.5pt}
+  {\normalsize\itshape \VAR{profile.headline}\par}
+  \BLOCK{endif}
+  \vspace{3.5pt}
+  {\small
+    \BLOCK{set contact_parts = [] }
+    \BLOCK{if profile.location}
+      \BLOCK{set _ = contact_parts.append(profile.location)}
+    \BLOCK{endif}
+    \BLOCK{if profile.phone}
+      \BLOCK{set _ = contact_parts.append(profile.phone)}
+    \BLOCK{endif}
+    \BLOCK{if profile.emailLabel}
+      \BLOCK{if profile.emailHref}
+        \BLOCK{set _ = contact_parts.append("\\href{" ~ profile.emailHref ~ "}{" ~ profile.emailLabel ~ "}")}
+      \BLOCK{else}
+        \BLOCK{set _ = contact_parts.append(profile.emailLabel)}
+      \BLOCK{endif}
+    \BLOCK{endif}
+    \BLOCK{for link in profile.links}
+      \BLOCK{set _ = contact_parts.append("\\href{" ~ link.href ~ "}{" ~ link.label ~ "}")}
+    \BLOCK{endfor}
+    \VAR{contact_parts | join(" ~\\textbullet{}~ ")}
+  \par}
+}
+\vspace{2pt}
+
+\BLOCK{for section in sections}
+\needspace{3\baselineskip}
+\section*{\VAR{section.title}}
+
+\BLOCK{if section.kind == "summary" or (section.summaryTex and not section.entries and not section.skillGroups)}
+\VAR{section.summaryTex}\par
+\BLOCK{elif section.kind == "skills"}
+\BLOCK{for grp in section.skillGroups}
+\noindent\textbf{\VAR{grp.category}:} \VAR{grp.itemsJoined}\par
+\BLOCK{endfor}
+\BLOCK{else}
+\BLOCK{for entry in section.entries}
+\needspace{2\baselineskip}
+\BLOCK{if entry.subtitle}
+\noindent\textbf{\VAR{entry.subtitle}}\BLOCK{if entry.location}\hfill \VAR{entry.location}\BLOCK{endif}\par
+\noindent\textit{\BLOCK{if entry.href}\href{\VAR{entry.href}}{\VAR{entry.title}}\BLOCK{else}\VAR{entry.title}\BLOCK{endif}}\BLOCK{if entry.grade} (\VAR{entry.grade})\BLOCK{endif}\BLOCK{if entry.dateRange}\hfill \VAR{entry.dateRange}\BLOCK{endif}\par
+\BLOCK{else}
+\noindent\textbf{\BLOCK{if entry.href}\href{\VAR{entry.href}}{\VAR{entry.title}}\BLOCK{else}\VAR{entry.title}\BLOCK{endif}}\BLOCK{if entry.grade} (\VAR{entry.grade})\BLOCK{endif}\BLOCK{if entry.dateRange}\hfill \VAR{entry.dateRange}\BLOCK{endif}\par
+\BLOCK{endif}
+\BLOCK{if entry.tagsJoined}
+\noindent{\small\textit{Keywords:} \VAR{entry.tagsJoined}}\par
+\BLOCK{endif}
+\BLOCK{if entry.bullets}
+\begin{itemize}[leftmargin=1.3em,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt]
+\BLOCK{for bullet in entry.bullets}
+  \item \VAR{bullet}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+\vspace{3.5pt}
+\BLOCK{endfor}
+\BLOCK{endif}
+\BLOCK{endfor}
+
+\end{document}
