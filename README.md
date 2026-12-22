@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ojaswa072/ResBerry/actions/workflows/ci.yml">
+    <img src="https://github.com/ojaswa072/ResBerry/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+  </a>
+  &nbsp;
   <a href="https://resberry-01.up.railway.app"><strong>Live Demo &rarr;</strong></a>
 </p>
 
@@ -30,14 +34,19 @@
 
 ---
 
+## Why ResBerry?
+
+- **ATS-clean text streams:** Standard LaTeX turns `ff`/`fi`/`fl` into ligature glyphs (`eﬀiciency`) that break naive keyword parsers. ResBerry disables common ligatures across all 3 templates and verifies extracted text offline with `pdftotext`.
+- **Deterministic 1-page Auto-Fit:** Steps down section gaps, line height, margins, and font size (never below `9.2pt` / `0.35 in`) instead of forcing manual margin guessing.
+- **Zero-account, sandboxed compiling:** No sign-up, no tracking pixels, and LaTeX compiles inside a network-isolated, non-root Tectonic `0.17.0` container (`--untrusted --only-cached`).
+- **One master resume, many variants:** Toggle, rename, or reorder sections and bullets per job without duplicating your history.
+
 ## Features
 
 - **9-Step Guided Editor** — Single full-name field, inline Markdown (`**bold**`, `*italic*`, links), drag-and-drop plus keyboard Move Up / Down reordering, and a 60 fps live HTML preview.
-- **Tailored Role Variants** — Show, hide, rename, or reorder sections and bullets per job without duplicating your master resume.
-- **3 ATS-Safe Templates & 12 Fonts** — Single-column layouts (`Universal ATS`, `Compact Tech`, `Classic Serif`) with `Lato`, `Roboto`, `Open Sans`, `EB Garamond 12`, `TeX Gyre`, `Carlito`, `Caladea`, `Liberation Sans`, and `Latin Modern`. Common ligatures are disabled so `pdftotext` and ATS parsers read every keyword cleanly.
-- **Deterministic Auto-Fit** — Tightens spacing, margins, and font size (down to a readable `9.2pt` / `0.35 in` floor) to fit your target page count.
+- **3 ATS-Safe Templates & 12 Fonts** — Single-column layouts (`Universal ATS`, `Compact Tech`, `Classic Serif`) with `Lato`, `Roboto`, `Open Sans`, `EB Garamond 12`, `TeX Gyre`, `Carlito`, `Caladea`, `Liberation Sans`, and `Latin Modern`.
 - **Built-in ATS Audit & Safe Imports** — Run offline `pdftotext` checks with job description keyword matching, or import `.pdf`, `.tex`, and `.txt` drafts safely (2 MB limit).
-- **Privacy-First & Accessible** — Local-first `localStorage` autosave, `HttpOnly; SameSite=Lax` workspace cookies, zero analytics/tracking, WCAG 2.2 AA/AAA contrast, reduced-motion GSAP animations, and one-click **Delete My Data**.
+- **Accessible & Local-First** — `localStorage` autosave, `HttpOnly; SameSite=Lax` workspace cookies, WCAG 2.2 AA/AAA contrast, reduced-motion GSAP animations, and one-click **Delete My Data**.
 
 ---
 
@@ -48,6 +57,8 @@
 **PowerShell:**
 
 ```powershell
+git clone https://github.com/ojaswa072/ResBerry.git
+Set-Location ResBerry
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up -d --build
 ```
@@ -55,6 +66,8 @@ docker compose up -d --build
 **macOS / Linux:**
 
 ```bash
+git clone https://github.com/ojaswa072/ResBerry.git
+cd ResBerry
 cp -n .env.example .env || true
 docker compose up -d --build
 ```
@@ -102,17 +115,51 @@ Runs on `http://localhost:5173` and proxies `/api` to `http://127.0.0.1:8002` by
 
 ## Deployment (Railway)
 
-Live instance: **[resberry-01.up.railway.app](https://resberry-01.up.railway.app)**
+Live demo (best-effort single instance): **[resberry-01.up.railway.app](https://resberry-01.up.railway.app)**
 
-Deploy all 3 services inside one Railway project from the same repository:
+> For heavy or team usage, self-host with Docker Compose — the public demo runs without per-IP compile rate limiting on a single container stack.
 
-| Service | Root Directory | Public Domain | Volume | Key Variables / Settings |
-| --- | --- | --- | --- | --- |
-| `compiler` | `compiler` | Disabled (private) | None | `PORT=8001` *(leave default UID `10001`)* |
-| `api` | `backend` | Disabled (private) | Mount at `/data` | `PORT=8000`, `RAILWAY_RUN_UID=0` *(startup `chown`, then drops to UID `10002`)*, `RAILWAY_DEPLOYMENT_OVERLAP_SECONDS=0`, `COMPILER_URL=http://compiler.railway.internal:8001`, `DATABASE_URL=sqlite:////data/resume_builder.db`, `PDF_CACHE_DIR=/data/pdf_cache`, `PDF_CACHE_MAX_BYTES=350000000`, `ALLOWED_ORIGINS=https://<your-frontend-domain>`, Healthcheck Path `/api/v1/health` |
-| `frontend` | `frontend` | Enabled (port `8080`) | None | `PORT=8080`, `API_UPSTREAM=http://api.railway.internal:8000` |
+Deploy all 3 services inside one Railway project from the same repository, and name the services **`compiler`**, **`api`**, and **`frontend`** so `*.railway.internal` hostnames resolve automatically. Deploy in order (`compiler` → `api` → `frontend`), then update `ALLOWED_ORIGINS` on `api` and redeploy.
 
-> **Note:** Configure `RAILWAY_DEPLOYMENT_OVERLAP_SECONDS=0` and Healthcheck Path `/api/v1/health` directly in the Railway dashboard as well — Railway's legacy `railway.json` Config as Code sunsets on January 1, 2027. A `frontend/vercel.json` is also included if you prefer deploying the frontend separately on Vercel (with `VITE_API_BASE_URL` pointing to your API).
+#### 1. `compiler` (private only)
+- **Root Directory:** `compiler`
+- **Public Domain:** Disabled
+- **Volume:** None
+- **Variables:** `PORT=8001` *(do **not** set `RAILWAY_RUN_UID`; keep UID `10001`)*
+
+#### 2. `api` (private only)
+- **Root Directory:** `backend`
+- **Public Domain:** Disabled
+- **Volume:** Mount at `/data`
+- **Healthcheck Path:** `/api/v1/health` *(set in Railway Dashboard — legacy `railway.json` sunsets Jan 1, 2027)*
+- **Variables:**
+
+```env
+PORT=8000
+RAILWAY_RUN_UID=0
+RAILWAY_DEPLOYMENT_OVERLAP_SECONDS=0
+COMPILER_URL=http://compiler.railway.internal:8001
+DATABASE_URL=sqlite:////data/resume_builder.db
+PDF_CACHE_DIR=/data/pdf_cache
+PDF_CACHE_MAX_BYTES=350000000
+ALLOWED_ORIGINS=https://<your-frontend-domain>
+```
+
+*(`RAILWAY_RUN_UID=0` lets `backend/entrypoint.sh` `chown` Railway's root-mounted `/data` volume at startup, then drop privileges to UID `10002` before exec'ing `uvicorn`.)*
+
+#### 3. `frontend` (public)
+- **Root Directory:** `frontend`
+- **Public Domain:** Enabled (target port `8080`)
+- **Variables:**
+
+```env
+PORT=8080
+API_UPSTREAM=http://api.railway.internal:8000
+```
+
+After generating the `frontend` domain, copy its `https://...` URL (no trailing slash) into `ALLOWED_ORIGINS` on `api` and redeploy `api`.
+
+> **Splitting frontend onto Vercel?** `frontend/vercel.json` is included for SPA routing and headers, but note that `rw_workspace` is an `HttpOnly; SameSite=Lax` cookie. A cross-origin Vercel → Railway setup will not send that cookie reliably unless you proxy `/api/` same-origin (or reconfigure cookie/token auth).
 
 ---
 
